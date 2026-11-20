@@ -76,6 +76,18 @@ angle = 360 * rand(500, 1);              % y axis of Figure 3a, "Angle/°"
   </tbody>
 </table>
 
+## Figure overlays
+
+Red ring: a published dot that `replay.py` reproduces. Black `+`: the generated value `360 * u`, at the dot's own x position. Grey ring: an extracted dot of the figure that is not reproduced (panels b, c and d). Panel (a) has dots under its histogram inset; they are drawn in the PDF beneath the inset and are marked there too (`python make_overlays.py`).
+
+![Figure 3: 500 of 1399 points reproduced](overlays/figure_3_overlay.png)
+
+Figure 3 of Zhang et al. 2024 (CC BY 4.0), with markers added.
+
+![Figure 3a: 500 of 500 points reproduced](overlays/figure_3_zoom_a.png)
+
+Figure 3a of Zhang et al. 2024 (CC BY 4.0), with markers added (close-up of panel a).
+
 ## Supporting observations (`python checks.py`)
 
 1. **A free line fit gives the same map.** Fitting the plotted angles on the draws gives `angle = 0.011 + 360.007 * u` with r = 0.9999997. The largest difference from `360 * u` is 0.199 degrees.
@@ -169,6 +181,7 @@ cover the rest of the reproduction.
 | `replay.m`, `mt19937_seed5489_state.txt` | the same in MATLAB or GNU Octave |
 | `checks.py` | the supporting observations above |
 | `compare.csv` | published, generated and difference for each control point |
+| `make_overlays.py`, `overlays/` | draws the figure overlays shown above from the PDF in `sources/`, `compare.csv` and the CSV files (needs PyMuPDF and matplotlib) |
 | `requirements.txt` | `numpy` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
 
@@ -178,6 +191,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
